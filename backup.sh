@@ -52,10 +52,10 @@ fi
 # --- 3. T9 移动硬盘备份 ---
 if [ -d "$T9" ]; then
     echo "备份到 T9 移动硬盘..." >> $LOG
-    rsync -a --delete /Users/jinhai/WorkBuddy/Claw/.workbuddy/memory/ "$T9/alpha/" >> $LOG 2>&1
-    rsync -a --delete /Users/jinhai/.openclaw/memory/ "$T9/xiaoqv/" >> $LOG 2>&1
-    rsync -a --delete /Users/jinhai/.qclaw/workspace/memory/ "$T9/xiaoq/" >> $LOG 2>&1
-    rsync -a --delete "$SKILLS_DIR/" "$T9/skills-config/" >> $LOG 2>&1
+    rsync -a --delete --exclude='._*' /Users/jinhai/WorkBuddy/Claw/.workbuddy/memory/ "$T9/alpha/" >> $LOG 2>&1
+    rsync -a --delete --exclude='._*' /Users/jinhai/.openclaw/memory/ "$T9/xiaoqv/" >> $LOG 2>&1
+    rsync -a --delete --exclude='._*' /Users/jinhai/.qclaw/workspace/memory/ "$T9/xiaoq/" >> $LOG 2>&1
+    rsync -a --delete --exclude='._*' "$SKILLS_DIR/" "$T9/skills-config/" >> $LOG 2>&1
     echo "T9备份: OK" >> $LOG
 else
     echo "T9未连接，跳过本地备份" >> $LOG
