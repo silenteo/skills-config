@@ -1,0 +1,1 @@
+45 23 * * * /Users/jinhai/AI-Backup/backup.sh >> ~/AI-Backup/backup.log 2>&1

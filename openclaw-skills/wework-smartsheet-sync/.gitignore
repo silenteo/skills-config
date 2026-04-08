@@ -1,0 +1,22 @@
+# 环境变量与敏感凭据
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+*.egg
+
+# 同步状态文件（包含 docid 等信息）
+.sync_state.json
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
