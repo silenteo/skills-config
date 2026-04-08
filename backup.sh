@@ -22,6 +22,17 @@ if [ -n "$GITHUB_TOKEN" ]; then
         git push origin main >> $LOG 2>&1
         echo "$repo: $?" >> $LOG
     done
+    # Skills 配置 GitHub 备份
+    echo "备份 skills-config (GitHub)..." >> $LOG
+    cd ~/AI-Backup/skills-config-git 2>/dev/null || mkdir -p ~/AI-Backup/skills-config-git
+    cp -r /Users/jinhai/.openclaw/skills ~/AI-Backup/skills-config-git/openclaw-skills 2>/dev/null
+    cp -r /Users/jinhai/.workbuddy/skills ~/AI-Backup/skills-config-git/workbuddy-skills 2>/dev/null
+    cp ~/AI-Backup/backup.sh ~/AI-Backup/skills-config-git/ 2>/dev/null
+    crontab -l > ~/AI-Backup/skills-config-git/crontab.txt 2>/dev/null
+    git add -A 2>/dev/null
+    git commit -m "Skills backup $(date '+%Y-%m-%d %H:%M')" 2>/dev/null
+    git push origin main >> $LOG 2>&1
+    echo "skills-config: $?" >> $LOG
 else
     echo "GitHub未登录，跳过云备份" >> $LOG
 fi
